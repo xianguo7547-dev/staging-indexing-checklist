@@ -21,7 +21,7 @@ Use this before confirming an appointment. Fill in only what applies. Do not put
 
 ## 3. Confirmation template
 
-“Your [service] is scheduled for [date] at [time and time zone], at [location/link]. Please [preparation, if any]. [Price/estimate and scope, if applicable]. If you need to change the appointment or have questions, contact [method]. We will confirm [open item] by [time].”
+“Your [service] is scheduled for [date, including year] at [time and time zone], at [location/link]. Please [preparation, if any]. [Price/estimate and scope, if applicable]. If you need to change the appointment or have questions, contact [method]. We will confirm [open item] by [time].”
 
 Omit clauses that do not apply. Adapt to your actual policies; this template does not establish a price, cancellation policy or agreement.
 
@@ -29,16 +29,18 @@ Omit clauses that do not apply. Adapt to your actual policies; this template doe
 
 A bicycle repair shop has agreed to inspect a bike on 14 May at 10:00, local time. The repair price is not yet known.
 
-“Your bicycle inspection is scheduled for 14 May at 10:00 [time zone] at [shop address]. Please bring your bicycle. The repair price is not yet confirmed; we will provide an estimate after the inspection. For questions or changes, contact [shop contact].”
+“Your bicycle inspection is scheduled for 14 May [year] at 10:00 [time zone] at [shop address]. Please bring your bicycle. The repair price is not yet confirmed; we will provide an estimate after the inspection. For questions or changes, contact [shop contact].”
 
 Replace every bracketed item and verify the actual details before sending.
 
-## 4. Follow through
+## 4. Changes and follow-through
 
 Open item: __________  Responsible person: __________  Follow-up by: __________
 
+For a confirmed change, check the new details against the booking, update your record, and send only the relevant details:
+
+“Your [service] appointment has been changed from [old date and time] to [new date, including year, time and time zone]. [New location/link, if changed.] [Preparation or open item, if relevant.] For questions or changes, contact [method].”
+
+Use this only after the change is confirmed; if a new time is still being discussed, say it is not confirmed instead. Do not promise availability or state fees or cancellation terms that have not been agreed. If an appointment is cancelled, use your actual process rather than implying that a replacement is booked.
+
 When an outstanding detail is confirmed or the booking changes, update your record and send the revised detail to the customer. Keep or delete the record according to your applicable privacy obligations and actual retention policy.
-
-## Feedback
-
-If a step is unclear or does not fit your appointment workflow, please open an issue in this repository. Do not include customer information, credentials or other sensitive details.
