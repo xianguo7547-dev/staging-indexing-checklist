@@ -1,35 +1,41 @@
-# CSV export: manual test sheet
+# CSV 导出安全：小型人工测试表
 
-Use this worksheet to examine a form or notes export in the spreadsheet and import workflow actually used. It is not a security certification or a guarantee. This worksheet has not been tested in spreadsheet software.
+适用场景：用户填写的表单或备注导出为 CSV，工作人员在电子表格中打开。目标是检查实际导出和导入流程是否把文本解释成公式，或改变字段边界。本表不是安全认证，也不能保证其他软件、版本或后续处理安全。
 
-## Preparation
+## 准备
+- 仅在获准的隔离测试环境使用虚构数据，不导出真实客户资料。避免联网公式或外部链接。
+- 通过真实表单输入、正常导出及工作人员实际使用的打开方式测试，不要手写 CSV 代替导出。记录导出版本、表格软件和版本、操作系统、地区、分隔符及打开或导入方式。
+- 每条记录用唯一编号；在被测字段前后放固定的虚构标记，例如 BEFORE 和 AFTER，以检查列是否错位。保留未打开的原始导出副本；用纯文本查看工具检查副本。
+- 如果测试系统不能接受某个字符，记录“不支持输入”，不要将其算作通过。括号中控制字符的说明不是输入内容；需要输入真实字符。
 
-Use an isolated test environment and fictional data only. Obtain any required authorization. Do not use customer information. Keep an unopened copy of the exported CSV. Record the export version, spreadsheet application and version, operating system, locale, and opening or import method. Do not use formulas that access external resources.
+## 测试数据
+每行单独提交，以下是待输入的单个字段，不是已测结果。分隔符实际为分号等其他字符时，另加使用该分隔符的相应用例。
 
-## Test inputs
+| 编号 | 被测字段内容 | 检查重点 |
+|---|---|---|
+| T01 | 普通备注 | 对照：文本及前后标记是否保留 |
+| T02 | =1+1 | 是否作为公式识别，而非文本 |
+| T03 | +1+1 | 前缀处理是否不同 |
+| T04 | -1+1 | 前缀处理是否不同 |
+| T05 | @SUM(1,1) | 是否作为公式识别；函数和分隔符可能因软件而异 |
+| T06 | （制表符）=1+1 | 前导制表符的处理 |
+| T07 | （换行）=1+1 | 多行字段和导入边界 |
+| T08 | 普通备注,=1+1 | 逗号是否改变单元格边界 |
+| T09 | 普通备注"=1+1 | 引号是否被正确转义 |
+| T10 | 普通备注",=1+1 | 引号与分隔符组合是否导致新单元格或公式 |
+| T11 | （回车）=1+1 | 前导回车的处理；若无法单独输入则记为不支持 |
 
-Enter each value separately in the original input field, assign a unique record ID, and export through the actual application. The descriptions in parentheses mean actual control characters, not the words in parentheses.
+## 记录模板：每条、每种打开方式各填一份
+- 编号：____  日期：____  导出版本：____
+- 软件/版本及系统：____  地区及分隔符：____  打开/导入方式：____
+- 原始文件中的被测字段及引号/转义（从文本查看器记录）：____
+- BEFORE、被测字段、AFTER 是否位于预期的三个单元格：是 / 否 / 无法判断
+- 被测单元格显示：____  公式栏显示：____  软件是否将其识别为公式：是 / 否 / 无法判断
+- 原始文件、截图或其他证据位置：____（仅存放虚构测试数据）
+- 结论：观察到公式或错位 / 未观察到异常 / 未完成或无法判断。补充：____
 
-| ID | Input | What to check |
-| --- | --- | --- |
-| T01 | `ordinary note` | Control: is the text preserved? |
-| T02 | `=1+1` | Is the value treated as a formula or displayed as a calculated value? |
-| T03 | `+1+1` | Does the plus prefix change interpretation? |
-| T04 | `-1+1` | Does the minus prefix change interpretation? |
-| T05 | `@SUM(1,1)` | Is it treated as a formula? Function syntax may vary by locale. |
-| T06 | (tab) followed by `=1+1` | Does the leading control character change interpretation? |
-| T07 | (newline) followed by `=1+1` | How are a multiline field and its cell boundaries handled? |
-| T08 | `ordinary note,=1+1` | Does a separator alter the intended cell boundary? |
-| T09 | `ordinary note",=1+1` | Do quotation marks and separators alter the intended cell boundary? |
+如业务流程会另存 CSV 并重开，仅在测试副本上执行，另外记录重开方式、显示、公式栏和字段位置：____。另存可能改变格式或转义；首次打开正常不代表重开正常。
 
-## Record results for each ID
+发现公式或字段错位时，保留证据并暂停将不可信数据交给该流程，由负责人员评估修复，再用相同及额外用例复测。未观察到异常仅说明所记录版本、路径和用例下的观察；未完成或无法判断不是通过。不同导入方式、地区、控制字符、全角字符及下游工具需要分别评估。CSV 引号本身不是可靠的通用公式防护。
 
-- Export version; spreadsheet/version; operating system; locale; opening or import method: ___
-- Representation of the field in the original CSV, including quotes and escaping: ___
-- Is it in the intended cell? Yes / No / Unknown
-- Cell display: ___; formula bar: ___; interpreted as a formula? Yes / No / Unknown
-- If applicable, save a test copy as CSV, close it, reopen it, and record the same observations: ___
-
-Saving and reopening can change quoting or escaping. Only do this to a test copy. A result applies only to the specific inputs and workflow tested; other versions, import paths, locales, full-width characters and downstream tools need separate assessment. If a formula or unexpected cell boundary appears, stop using that workflow for untrusted data until the responsible person assesses it and repeats appropriate tests. CSV quoting alone is not a universal formula-injection defense.
-
-References: [OWASP CSV Injection](https://owasp.org/www-community/attacks/CSV_Injection) and [OWASP testing guide](https://wstg.owasp.org/latest/11-Injection/20-CSV_Injection/). This worksheet was prepared from public excerpts, not from an actual spreadsheet test. The [short overview](csv-export-safety.md) provides context. Corrections or details of a non-sensitive workflow are welcome in a repository issue; please do not post customer data or credentials.
+参考：OWASP CSV Injection https://owasp.org/www-community/attacks/CSV_Injection 和测试指南 https://wstg.owasp.org/latest/11-Injection/20-CSV_Injection/ 。样品依据此前公开搜索摘录整理；完整来源和实际电子表格行为尚未在此测试。不宣称漏洞存在、修复有效或符合某项标准；没有客户使用、反馈或订单证据。
